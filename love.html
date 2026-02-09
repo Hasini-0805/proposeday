@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ammulu 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Courier New",monospace;}
+
+body{
+  background:black;
+  color:#00ff9c;
+  overflow:hidden;
+  min-height:100vh;
+}
+
+/* ADVANCED HACKER BACKGROUND */
+.bg{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(0,255,150,0.12),transparent 40%),
+    radial-gradient(circle at 70% 60%,rgba(0,255,150,0.08),transparent 40%),
+    repeating-linear-gradient(0deg,rgba(0,255,150,0.05),rgba(0,255,150,0.05) 1px,transparent 1px,transparent 28px),
+    repeating-linear-gradient(90deg,rgba(0,255,150,0.05),rgba(0,255,150,0.05) 1px,transparent 1px,transparent 28px);
+  animation:hue 8s infinite alternate;
+  z-index:-2;
+}
+@keyframes hue{
+  from{filter:hue-rotate(0deg);}
+  to{filter:hue-rotate(25deg);}
+}
+
+/* RANDOM HACKER DOTS */
+.dot{
+  position:fixed;
+  width:2px;height:2px;
+  background:#00ff9c;
+  opacity:0.5;
+  animation:blink 3s infinite;
+  z-index:-1;
+}
+@keyframes blink{
+  0%,100%{opacity:0.2;}
+  50%{opacity:1;}
+}
+
+/* MAIN BOX */
+.box{
+  width:80%;
+  max-width:900px;
+  margin:60px auto;
+  border:2px solid #00ff9c;
+  background:rgba(0,0,0,0.85);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 22px #00ff9c;
+  max-height:75vh;
+  overflow-y:auto;
+  transition:0.6s;
+}
+
+/* TEXT */
+.type{
+  white-space:pre-line;
+  font-size:16.5px;
+  line-height:1.7;
+}
+
+/* BUTTONS */
+button{
+  background:black;
+  border:1px solid #00ff9c;
+  color:#00ff9c;
+  padding:8px 18px;
+  margin:10px 6px;
+  cursor:pointer;
+  border-radius:6px;
+  transition:0.25s;
+}
+button:hover{
+  background:#00ff9c;
+  color:black;
+  transform:scale(1.05);
+}
+
+/* LOVE MODE */
+.love-bg{
+  background:linear-gradient(135deg,#ffffff,#ffe6ec,#ffccd5,#ff9aa2);
+}
+.love-box{
+  border:2px solid #ff003c;
+  background:rgba(255,255,255,0.95);
+  color:#ff003c;
+  box-shadow:0 0 30px #ff003c;
+}
+
+/* HEARTS */
+.love-item{
+  position:fixed;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+  z-index:10;
+}
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="box" id="box">
+  <div class="type" id="screen"></div>
+  <div id="buttons"></div>
+</div>
+
+<script>
+const screen=document.getElementById("screen");
+const buttons=document.getElementById("buttons");
+
+/* HACKER DOTS (OPTIMIZED) */
+for(let i=0;i<90;i++){
+  const d=document.createElement("div");
+  d.className="dot";
+  d.style.left=Math.random()*100+"vw";
+  d.style.top=Math.random()*100+"vh";
+  d.style.animationDuration=(2+Math.random()*4)+"s";
+  document.body.appendChild(d);
+}
+
+/* TYPEWRITER */
+function typeText(text,cb){
+  screen.innerHTML="";
+  let i=0;
+  function run(){
+    if(i<text.length){
+      screen.innerHTML+=text[i++];
+      setTimeout(run,14);
+    }else if(cb) cb();
+  }
+  run();
+}
+
+/* FLIRTY INTRO (ONLY INTRO CHANGED, NOT MEMORIES OR LETTER) */
+const intro =
+"> Booting system...\n"+
+"> Searching user...\n"+
+"> Match found: Ammulu 💗\n\n"+
+"Hello Ammulu 😌\n\n"+
+"You just entered a restricted system.\n"+
+"Only one person is allowed here.\n\n"+
+"And yes...\n"+
+"that person is you 💻💗\n\n"+
+"Warning ⚠\n"+
+"Proceeding further may cause\n"+
+"unexpected feelings 😏💓\n\n";
+
+typeText(intro,()=>{
+  buttons.innerHTML='<button onclick="startMemories()">Open Memories</button>';
+});
+
+/* YOUR ORIGINAL MEMORIES (UNCHANGED) */
+const memories = [
+
+`[ MEMORY_01 ]
+Room selection mode activated.
+Beds, bags, voices everywhere.
+She was busy choosing her bed,
+not caring about anything else.
+
+Then he walked in.
+
+For one second,
+everything else disappeared.
+System froze.
+Heart started acting weird,
+like someone hacked into it without permission 💗`,
+
+`[ MEMORY_02 ]
+First conversation initiated.
+Words were awkward.
+Voices were soft.
+Smiles were hidden.
+
+Nothing special happened,
+yet everything felt special.
+Even silence felt comfortable with him 😌`,
+
+`[ MEMORY_03 ]
+Same hostel detected.
+Same days.
+Same routine.
+
+Waking up → seeing him.
+Eating → with him.
+Classes → with him.
+
+Togetherness became normal,
+but his absence never felt normal 💗`,
+
+`[ MEMORY_04 ]
+Same class.
+Same bench.
+Same hours.
+
+She sat beside him,
+sometimes leaning slowly,
+sometimes just watching him quietly.
+
+No one noticed.
+But their hearts did 💻💗`,
+
+`[ MEMORY_05 ]
+Late-night protocol activated.
+Random talks.
+Random laughs.
+Random secrets.
+
+Even after spending the whole day together,
+nights were still reserved only for them 😏`,
+
+`[ MEMORY_06 ]
+Friend groups changed.
+Distance increased a little.
+But every night,
+he still belonged to her time.
+
+System update:
+Connection never disconnected 🖤`,
+
+`[ MEMORY_07 ]
+Eye-contact system activated.
+Whenever one looked from anywhere,
+the other instantly noticed.
+
+Eyes became the fastest language 👀💗`,
+
+`[ MEMORY_08 ]
+Random sweet sittings in class.
+No reason.
+No plan.
+Just closeness.
+
+Classroom turned into their private world 🖤`,
+
+`[ MEMORY_09 ]
+She slept on his lap.
+He played with her hair.
+She played with his fingers.
+
+Comfort felt like home,
+not just a moment 🖤`,
+
+`[ MEMORY_10 ]
+Food stealing detected.
+She took food from his plate again and again.
+He never complained.
+
+He just watched her like
+she was the cutest little thief in the world 😌`,
+
+`[ MEMORY_11 ]
+Random notes exchanged secretly.
+Small papers.
+Hidden smiles.
+
+Paper became their private language 💌`,
+
+`[ MEMORY_12 ]
+Hair tie incident detected.
+He carried her hair tie in his hand for so long.
+
+Small object.
+Huge meaning 🖤`,
+
+`[ MEMORY_13 ]
+His handwritten letters stored.
+Words chosen carefully.
+Feelings hidden inside.
+
+Most of the time,
+those letters made her blush 🥺`,
+
+`[ MEMORY_14 ]
+Random childish fights detected.
+Not real fights.
+Just tiny disturbances.
+
+But every fight ended the same way:
+missing each other 😌`,
+
+`[ MEMORY_15 ]
+She bit him randomly.
+She teased him.
+She scribbled on him.
+
+He never stopped her.
+He just giggled like it was completely fine 😏`,
+
+`[ MEMORY_16 ]
+Diary pattern detected.
+She slept while writing.
+Next morning:
+blanket on her,
+pen removed.
+
+Silent care executed 🥺`,
+
+`[ MEMORY_17 ]
+Whenever she was sad,
+he stayed.
+Whenever she cried,
+he held her.
+
+Safe zone activated 🖤`,
+
+`[ MEMORY_18 ]
+Whenever she was tired,
+he fed her with his hands,
+like she was his baby 🥺`,
+
+`[ MEMORY_19 ]
+Whenever she was sick,
+he climbed floors just to see her.
+
+Priority confirmed 🖤`,
+
+`[ MEMORY_20 ]
+Blanket and pillow wars detected.
+She stole his pillow.
+He took hers instead.
+
+Chaos became love 😂`,
+
+`[ MEMORY_21 ]
+Jealousy detected.
+But never strong enough
+to change anything between them 🖤`,
+
+`[ MEMORY_22 ]
+Only two photos together.
+Quantity low.
+Value infinite 🥺`,
+
+`[ MEMORY_23 ]
+Infinite nicknames created.
+Real names almost forbidden.
+
+Only their personal names allowed 💗`,
+
+`[ MEMORY_24 ]
+Moods handled by him.
+Stress vanished with his touch.
+Doubts disappeared with his words 🖤`,
+
+`[ MEMORY_25 ]
+4 May 2025 recorded.
+Last hug stored permanently.
+Deletion impossible 💔`,
+
+`[ MEMORY_26 ]
+Different colleges.
+Same city.
+Physical distance increased.
+
+Souls stayed connected 💗`,
+
+`[ MEMORY_27 ]
+Promise logged:
+Grow.
+Succeed.
+Meet again.
+Stay together.
+
+Status: Active 💗`
+];
+
+let index=0;
+
+function startMemories(){showMemory();}
+
+function showMemory(){
+  screen.innerText = memories[index];
+  buttons.innerHTML = `
+    <button onclick="prev()">Previous</button>
+    <button onclick="next()">Next</button>
+  `;
+}
+
+function next(){
+  if(index < memories.length-1){
+    index++;
+    showMemory();
+  } else {
+    showQuestion();
+  }
+}
+
+function prev(){
+  if(index > 0){
+    index--;
+    showMemory();
+  }
+}
+
+/* QUESTION */
+function showQuestion(){
+  screen.innerText =
+  "System question detected...\n\n"+
+  "Will you stay with me forever?\n";
+
+  buttons.innerHTML = `
+    <button onclick="yes()">YES!!!</button>
+    <button onclick="no()">NO</button>
+  `;
+}
+
+/* NO BUTTON */
+function no(){
+  screen.innerText = "System error 😌\nTry again 💗";
+}
+
+/* COMFETY TYPING EFFECT (YOUR LETTER UNCHANGED) */
+function typeLetter(text){
+  screen.innerHTML="";
+  let i=0;
+  function run(){
+    if(i<text.length){
+      screen.innerHTML+=text[i++];
+      setTimeout(run,12);
+    }
+  }
+  run();
+}
+
+/* YES MODE */
+function yes(){
+
+  document.body.classList.add("love-bg");
+  document.getElementById("box").classList.add("love-box");
+  document.getElementById("bg").style.display="none";
+
+  const icons = ["💖","💗","🤍","❤️","🌸","🌹"];
+  for(let i=0;i<50;i++){
+    let d=document.createElement("div");
+    d.className="love-item";
+    d.innerText = icons[Math.floor(Math.random()*icons.length)];
+    d.style.left = Math.random()*100+"vw";
+    d.style.fontSize = (12+Math.random()*35)+"px";
+    d.style.animationDuration = (3+Math.random()*6)+"s";
+    document.body.appendChild(d);
+  }
+
+  const letter = `comfety 😌
+OHHH YES!!! 💖💖💖
+
+OMG BANGARAM!!!!!!! 😭💖💖💖
+omgggggg you accepteddddd ahhhhhhhhh 😭😭😭
+I’m literally screaming inside 😭💓
+omg omg omg I’m sooooo happy I can’t even explain 😭😭😭
+
+I’m so happy you chose me again today 😭💗
+My heart was beating so fast like “whattttt reallyyyy???” 😭💞
+I wanted to shout your name, jump like a kid, and hug you forever 😭🤍
+
+You don’t know how much this means to me, Bangaram 🥺💖
+I was so nervous inside, but when you accepted, I felt so safe, so loved, so special 😭💓
+It felt like the happiest moment of my life 😭✨
+
+Thank you for choosing me again and again 🥺🤍
+Thank you for trusting me, loving me, and staying with me 🫶
+Out of everyone, you chose me 😭💞 and that makes my heart melt every time I think about it 😭💗
+
+I know I act childish sometimes 😅
+I get angry, I overthink, I talk too much, I annoy you 😝
+But please know one thing — I love you with my whole heart 🥺💖
+Purely, honestly, and crazily 😭💞
+
+With you, even small moments feel magical ✨
+Your voice, your smile, your words — everything makes me happy 😭🤍
+When I talk to you, my worries disappear 😌💗
+
+I promise I’ll always stand by you 🤍
+In your happy days, sad days, and tired days 🫶
+I’ll support you, care for you, and never leave you alone 🥺💞
+
+happy propose day Kanna!!!!!!! 😭💖
+Thank you for saying yes to me again 🥺🤍
+You are my happiness, my comfort, my favorite person 😭💓
+
+ahhhhhhhhh I’m still smiling like a crazy person 😭😂💗
+I wish I could hug you right now and never let you go 😭💞
+
+You are mine 😭💖 and I’m yours 😭💖
+Always and forever 🫶
+
+— your super crazy, super happy girl 😝💞`;
+
+  typeLetter(letter);
+}
+</script>
+</body>
+</html>
